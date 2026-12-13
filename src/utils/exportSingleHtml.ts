@@ -355,6 +355,38 @@ export function generateSingleFileHtml(sentences: string[]): string {
       pointer-events: none;
       z-index: 90;
     }
+
+    /* Small bottom-right utility buttons */
+    .corner-actions {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .corner-btn {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s;
+    }
+    .corner-btn:active {
+      transform: translateY(1px);
+    }
+    .corner-btn-download {
+      border: 2px solid #facc15;
+      color: #713f12;
+      box-shadow: 0 2px 0 #ca8a04;
+    }
   </style>
 </head>
 <body>
@@ -381,11 +413,16 @@ export function generateSingleFileHtml(sentences: string[]): string {
     <!-- Khu vực dưới: Khung viền vàng với các ô trống nét đứt -->
     <div class="answer-container" id="answer-box"></div>
 
-    <div class="bottom-actions">
+    <div class="bottom-actions" style="padding-bottom: 56px;">
       <button class="action-btn btn-undo" onclick="undoLastWord()">↩ UNDO</button>
       <button class="action-btn btn-reset" onclick="resetCurrentSentence()">🔄 REPLAY</button>
       <button class="action-btn btn-next" id="next-btn" onclick="nextQuestion()" disabled>NEXT ➔</button>
     </div>
+  </div>
+
+  <!-- Small bottom-right corner button -->
+  <div class="corner-actions">
+    <button class="corner-btn corner-btn-download" onclick="quickDownloadHtml()">⬇️ Download html</button>
   </div>
 
   <!-- Modal Admin -->
@@ -687,6 +724,20 @@ export function generateSingleFileHtml(sentences: string[]): string {
         document.getElementById('sentences-input').value = e.target.result;
       };
       reader.readAsText(file);
+    }
+
+    function quickDownloadHtml() {
+      playPopSound();
+      const htmlContent = '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'reorder-the-words-game.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     // Mini confetti on correct

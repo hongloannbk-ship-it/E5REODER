@@ -6,6 +6,7 @@ import { AdminModal } from './components/AdminModal';
 import { VictoryModal } from './components/VictoryModal';
 import { sounds, speakText } from './utils/soundEffects';
 import { ParticleEffect } from './utils/confetti';
+import { generateSingleFileHtml, downloadHtmlFile } from './utils/exportSingleHtml';
 import {
   Volume2,
   VolumeX,
@@ -14,6 +15,7 @@ import {
   Undo2,
   Sparkles,
   ArrowRight,
+  Download,
 } from 'lucide-react';
 
 // Default starter questions (First sentence matches the attached user image!)
@@ -239,6 +241,13 @@ export default function App() {
     loadSentence(0);
   };
 
+  // Quick download standalone single-file HTML from bottom-right button
+  const handleQuickDownloadHtml = () => {
+    sounds.playPop();
+    const html = generateSingleFileHtml(sentences);
+    downloadHtmlFile(html, 'reorder-the-words-game.html');
+  };
+
   return (
     <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden font-fredoka">
       {/* Background with sky, clouds, and cartoon hills */}
@@ -353,7 +362,7 @@ export default function App() {
         </section>
 
         {/* Action Controls: UNDO, REPLAY, and NEXT */}
-        <footer className="mt-auto pt-3 pb-8 flex flex-wrap items-center justify-center gap-3 sm:gap-5 relative z-20">
+        <footer className="mt-auto pt-3 pb-16 sm:pb-12 flex flex-wrap items-center justify-center gap-3 sm:gap-5 relative z-20">
           <button
             type="button"
             onClick={handleUndo}
@@ -395,6 +404,19 @@ export default function App() {
             <ArrowRight className="w-5 h-5" />
           </button>
         </footer>
+      </div>
+
+      {/* Small utility button at the bottom-right corner */}
+      <div className="fixed bottom-3 right-3 z-30 flex items-center">
+        <button
+          type="button"
+          onClick={handleQuickDownloadHtml}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-[#713f12] border-2 border-[#facc15] font-bold text-xs shadow-[0_2px_0_#ca8a04] active:translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+          title="Download standalone HTML file"
+        >
+          <Download className="w-3.5 h-3.5 text-[#ca8a04]" />
+          <span>Download html</span>
+        </button>
       </div>
 
       {/* Admin / Settings Modal */}
